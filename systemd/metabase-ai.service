@@ -1,0 +1,15 @@
+[Unit]
+Description=Metabase AI Analysis API
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/metabase-ai-analyst
+EnvironmentFile=/opt/metabase-ai-analyst/.env
+ExecStart=/usr/bin/python3 /opt/metabase-ai-analyst/metabase_ai_api.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
